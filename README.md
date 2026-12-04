@@ -2,8 +2,8 @@
 
 Tap-to-open digital business card for Waqar Ahmed, served at `https://card.jbwtech.co`.
 
-- `a/`, `b/`, `c/` are the three candidate designs. Root `index.html` is a temporary picker.
-- `assets/` holds headshots, the QR code, the shared `card.js`, and one `.vcf` per design (photo embedded).
+- `a/`, `b/`, `c/` are the three candidate designs (round 2: cobalt hub, navy checklist, forest dashboard). Root `index.html` is a temporary picker.
+- `assets/` holds headshots, the QR code, the shared `card.js`, and `waqar-ahmed.vcf` (photo embedded).
 - `api/lead.js` is a Vercel function that emails "exchange contact" submissions through Resend.
 
 ## Setup for the lead form
