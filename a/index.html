@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-design="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waqar Ahmed | JBW Tech</title>
+<meta name="description" content="Waqar Ahmed, AI Automation Consultant at JBW Tech. Save my contact in one tap.">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, expensive, sure of itself. a good suit, not a costume
+IDEA: an automation flow diagram drawn on letterpress card stock
+PICTURE: banner where data pulses run along a workflow graph (trigger > AI > CRM > done)
+COLOUR and TYPE: warm white, near black ink, one cobalt accent. Geist only
+LAYOUT: one phone screen, no scroll. banner, portrait, save, exchange, contact rows, dock
+*/
+:root{
+  --bg:#f6f5f1;--card:#fff;--ink:#101114;--mute:#62646b;--line:#e4e2dc;--acc:#2448ff;--acc2:#dfe5ff;
+  --r:16px;--gap:clamp(8px,1.6dvh,16px);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.page{max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:var(--gap);
+  padding:0 16px calc(12px + env(safe-area-inset-bottom))}
+
+/* banner */
+.banner{position:relative;margin:0 -16px;height:clamp(104px,19dvh,170px);background:#fff;border-bottom:1px solid var(--line);overflow:hidden;
+  padding-top:env(safe-area-inset-top)}
+.banner svg.flow{position:absolute;inset:0;width:100%;height:100%}
+.flow .edge{stroke:#d9d7cf;stroke-width:1.2;fill:none}
+.flow .pulse{stroke:var(--acc);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:14 400;stroke-dashoffset:414;animation:run 3.6s cubic-bezier(.6,0,.3,1) infinite}
+.flow .pulse.p2{animation-delay:1.2s}.flow .pulse.p3{animation-delay:2.4s}
+.flow .node{fill:#fff;stroke:#cfccc3;stroke-width:1.2}
+.flow .lbl{font:500 9px Geist,sans-serif;fill:#8a8b90;letter-spacing:.02em}
+.flow .hot{fill:var(--acc)}
+@keyframes run{to{stroke-dashoffset:0}}
+.logo{position:absolute;left:16px;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.logo b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.02em}
+.logo span{font-weight:500;color:var(--mute)}
+.top-share{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(6px)}
+
+/* identity */
+.id{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:calc(-1 * clamp(40px,6dvh,56px))}
+.ph{position:relative;width:clamp(84px,13dvh,112px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#e8e6df);border:4px solid var(--bg);overflow:hidden;box-shadow:0 10px 30px -12px rgba(16,17,20,.35)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%)}
+.ready .ph::after{animation:sheen 1.4s .9s ease-out}
+.name{padding-top:clamp(46px,6.8dvh,62px)}
+.name h1{margin:0;font-size:clamp(24px,3.6dvh,30px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.name p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.name p em{font-style:normal;color:var(--acc);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-top:6px}
+.status i{width:7px;height:7px;border-radius:50%;background:#1fbf6b;box-shadow:0 0 0 0 rgba(31,191,107,.5);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(31,191,107,0)}100%{box-shadow:0 0 0 0 rgba(31,191,107,0)}}
+
+.bio{margin:0;color:#3b3d43;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* services marquee */
+.svc{margin:0 -16px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.svc ul{display:flex;gap:8px;list-style:none;margin:0;padding:0 16px;width:max-content;animation:slide 38s linear infinite}
+.svc li{white-space:nowrap;font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.svc li:nth-child(4n+1){background:var(--acc2);border-color:transparent;color:#1a32b8}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* actions */
+.save{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;height:clamp(50px,7.4dvh,58px);border-radius:var(--r);background:var(--ink);color:#fff;font-weight:600;font-size:16px;
+  transition:transform .15s,box-shadow .2s;box-shadow:0 12px 24px -14px rgba(16,17,20,.7)}
+.save::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 3.2s 1.6s ease-in-out infinite}
+.save:active{transform:scale(.98)}
+.save small{font-weight:400;opacity:.6;font-size:12.5px}
+@keyframes sheen{0%{transform:translateX(-110%)}45%,100%{transform:translateX(110%)}}
+.row2{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14.5px;transition:transform .15s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.acc{color:var(--acc)}
+.btn.sq{width:46px;padding:0}
+
+/* contact rows */
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:0 6px 0 14px;min-height:clamp(48px,7dvh,56px)}
+.item+.item{border-top:1px solid var(--line)}
+.item a{flex:1;display:flex;align-items:center;gap:12px;min-height:48px}
+.item .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--ink)}
+.item .ic svg{width:17px;height:17px}
+.item .t{display:flex;flex-direction:column;line-height:1.2;overflow:hidden}
+.item .t small{font-size:11.5px;color:var(--mute)}
+.item .t span{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute);transition:color .2s,background .2s}
+.cp:active{background:var(--bg)}
+.cp .ok{display:none}.cp.done .ok{display:block;color:#1fbf6b}.cp.done .no{display:none}
+
+/* dock */
+.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}
+.dock a,.dock button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 7px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:11.5px;font-weight:500;color:var(--mute);transition:transform .15s}
+.dock a:active,.dock button:active{transform:translateY(1px) scale(.97)}
+.dock svg{color:var(--ink)}
+
+/* entrance */
+.rise{opacity:0;transform:translateY(10px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 70ms + 150ms)}
+.ready .rise{opacity:1;transform:none}
+
+/* sheets */
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:460px;max-height:92dvh;border:0;padding:0;background:transparent;color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(16,17,20,.38);opacity:0;transition:opacity .25s}
+dialog.sheet.open::backdrop{opacity:1}
+.sh{background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+dialog.open .sh{transform:none}
+.grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.sh h2{margin:0 0 2px;font-size:20px;letter-spacing:-.02em}
+.sh p.sub{margin:0 0 14px;color:var(--mute);font-size:13.5px}
+.sh label{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin:10px 0 4px}
+.sh input,.sh textarea{width:100%;font:16px Geist,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none}
+.sh input:focus,.sh textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.sh textarea{resize:none;height:76px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hp{position:absolute;left:-9999px}
+.form-status{min-height:20px;font-size:13px;color:var(--acc);margin:10px 0 0}
+.sh .save{width:100%;margin-top:12px}
+.x{position:absolute;right:12px;top:10px;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.qrbox{display:grid;place-items:center;padding:18px;border-radius:18px;background:var(--bg);margin:6px 0 12px}
+.qrbox img{width:min(62vw,240px);aspect-ratio:1}
+.qrurl{text-align:center;font-weight:600;margin:0 0 6px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13.5px;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+}
+@media (max-height:700px){.status{display:none}}
+@media (max-height:640px){.bio{-webkit-line-clamp:2}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4M17 21h.01"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.3-1.3-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="banner rise" style="--d:0">
+    <svg class="flow" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="edge" id="e1" d="M40 112 C 110 112, 110 62, 180 62 S 260 112, 330 112"/>
+      <path class="edge" d="M180 62 C 230 62, 240 30, 300 30 S 360 46, 400 46"/>
+      <path class="edge" d="M-10 80 C 20 80, 20 112, 40 112"/>
+      <path class="pulse" d="M40 112 C 110 112, 110 62, 180 62 S 260 112, 330 112"/>
+      <path class="pulse p2" d="M180 62 C 230 62, 240 30, 300 30 S 360 46, 400 46"/>
+      <path class="pulse p3" d="M-10 80 C 20 80, 20 112, 40 112 C 110 112, 110 62, 180 62"/>
+      <g>
+        <circle class="node" cx="40" cy="112" r="9"/><circle class="hot" cx="40" cy="112" r="3"/>
+        <text class="lbl" x="52" y="132">new lead</text>
+        <circle class="node" cx="180" cy="62" r="11"/><circle class="hot" cx="180" cy="62" r="4"/>
+        <text class="lbl" x="164" y="88">AI</text>
+        <circle class="node" cx="300" cy="30" r="8"/>
+        <text class="lbl" x="262" y="20">booked</text>
+        <circle class="node" cx="330" cy="112" r="9"/>
+        <text class="lbl" x="344" y="116">CRM</text>
+      </g>
+    </svg>
+    <div class="logo"><b>JBW</b>Tech</div>
+    <button class="top-share" data-share aria-label="Share this card"><svg class="i"><use href="#i-share"/></svg></button>
+  </header>
+
+  <section class="id">
+    <div class="ph rise" style="--d:1"><img src="../assets/photo-a.webp" alt="Waqar Ahmed" width="320" height="320"></div>
+    <div class="name rise" style="--d:2">
+      <h1>Waqar Ahmed</h1>
+      <p>AI Automation Consultant at <em>JBW Tech</em></p>
+      <div class="status"><i></i>Taking new projects</div>
+    </div>
+  </section>
+
+  <p class="bio rise" style="--d:3">I help local businesses automate the busywork, like lead follow up, booking and invoicing, and build custom software when off the shelf tools don't fit.</p>
+
+  <div class="svc rise" style="--d:4" aria-label="Services">
+    <ul id="svc"></ul>
+  </div>
+
+  <a class="save rise" style="--d:5" href="../assets/waqar-ahmed-a.vcf" download="Waqar-Ahmed.vcf" data-save>
+    <svg class="i"><use href="#i-plus"/></svg>Save my contact <small>1 tap</small>
+  </a>
+
+  <div class="row2 rise" style="--d:6">
+    <button class="btn acc" data-sheet="exchange"><svg class="i"><use href="#i-swap"/></svg>Exchange contact info</button>
+    <button class="btn sq" data-sheet="qr" aria-label="Show QR code"><svg class="i"><use href="#i-qr"/></svg></button>
+  </div>
+
+  <div class="list rise" style="--d:7">
+    <div class="item">
+      <a href="tel:+17737861127"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span class="t"><small>Call</small><span>(773) 786-1127</span></span></a>
+      <button class="cp" data-copy="+17737861127" data-label="number" aria-label="Copy phone number"><svg class="i no"><use href="#i-copy"/></svg><svg class="i ok"><use href="#i-check"/></svg></button>
+    </div>
+    <div class="item">
+      <a href="mailto:waqar.ah1011@gmail.com"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><span class="t"><small>Email</small><span>waqar.ah1011@gmail.com</span></span></a>
+      <button class="cp" data-copy="waqar.ah1011@gmail.com" data-label="email" aria-label="Copy email"><svg class="i no"><use href="#i-copy"/></svg><svg class="i ok"><use href="#i-check"/></svg></button>
+    </div>
+  </div>
+
+  <nav class="dock rise" style="--d:8" aria-label="More ways to reach me">
+    <a href="https://wa.me/17737861127"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a href="sms:+17737861127"><svg class="i"><use href="#i-sms"/></svg>Text</a>
+    <a href="https://jbwtech.co"><svg class="i"><use href="#i-web"/></svg>Website</a>
+    <button data-share><svg class="i"><use href="#i-share"/></svg>Share</button>
+  </nav>
+</main>
+
+<dialog class="sheet" id="exchange" aria-labelledby="ex-h">
+  <div class="sh">
+    <div class="grab"></div>
+    <button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2 id="ex-h">Swap info with me</h2>
+    <p class="sub">Leave your details and I'll reach out within a day.</p>
+    <form id="lead" novalidate>
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <div class="two">
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <label for="f-msg">What can I help with? (optional)</label>
+      <textarea id="f-msg" name="message" maxlength="500"></textarea>
+      <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="save" type="submit">Send my info</button>
+      <a class="btn" id="book" href="#" hidden style="margin-top:8px"><svg class="i"><use href="#i-cal"/></svg>Or book a call</a>
+      <p class="form-status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="qr" aria-labelledby="qr-h">
+  <div class="sh">
+    <div class="grab"></div>
+    <button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2 id="qr-h">Scan to open my card</h2>
+    <p class="sub">For phones that don't do the tap.</p>
+    <div class="qrbox"><img src="../assets/qr.svg" alt="QR code for card.jbwtech.co"></div>
+    <p class="qrurl">card.jbwtech.co</p>
+  </div>
+</dialog>
+
+<script src="../assets/card.js"></script>
+<script>
+{
+  const services = ['AI automation','Workflow automation','AI chatbots','AI voice agents','CRM setup','Lead follow up systems','Appointment booking','Email and SMS automation','Custom web apps','Websites and landing pages','Mobile apps','API integrations','Internal tools and dashboards','Data scraping and pipelines'];
+  const li = services.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('svc').innerHTML = li + li.replace(/<li>/g, '<li aria-hidden="true">');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+// shared behaviour for all three card designs
+// copy buttons, share, bottom sheets, lead form, toast
+{
+  const CARD_URL = 'https://card.jbwtech.co';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // toast
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  document.body.append(toast);
+  let toastTimer;
+  const say = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
+  };
+
+  const copy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      // old fallback for browsers that block the clipboard api
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.append(t);
+      t.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      t.remove();
+      return ok;
+    }
+  };
+
+  $$('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const ok = await copy(b.dataset.copy);
+      say(ok ? 'Copied ' + (b.dataset.label || '') : 'Press and hold to copy');
+      if (ok) {
+        b.classList.add('done');
+        setTimeout(() => b.classList.remove('done'), 1400);
+      }
+    })
+  );
+
+  // share the card link
+  $$('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const data = { title: 'Waqar Ahmed, JBW Tech', text: 'Waqar Ahmed, AI Automation Consultant at JBW Tech', url: CARD_URL };
+      if (navigator.share) {
+        try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const ok = await copy(CARD_URL);
+      say(ok ? 'Card link copied' : CARD_URL);
+    })
+  );
+
+  // save contact: let the link do the download, just add a little feedback
+  $$('[data-save]').forEach((a) =>
+    a.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate(18);
+      document.dispatchEvent(new CustomEvent('card:saved', { detail: a }));
+      setTimeout(() => say('Contact card downloading'), 250);
+    })
+  );
+
+  // bottom sheets using <dialog>
+  const openSheet = (id) => {
+    const d = document.getElementById(id);
+    if (!d) return;
+    d.showModal();
+    requestAnimationFrame(() => d.classList.add('open'));
+  };
+  const closeSheet = (d) => {
+    d.classList.remove('open');
+    setTimeout(() => d.close(), 260);
+  };
+  $$('[data-sheet]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.sheet)));
+  $$('dialog.sheet').forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d) closeSheet(d); });
+    d.addEventListener('cancel', (e) => { e.preventDefault(); closeSheet(d); });
+    $$('[data-close]', d).forEach((b) => b.addEventListener('click', () => closeSheet(d)));
+  });
+
+  // lead form
+  const form = $('#lead');
+  if (form) {
+    const status = $('.form-status', form);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const body = Object.fromEntries(f.entries());
+      body.name = (body.name || '').trim();
+      body.phone = (body.phone || '').trim();
+      body.email = (body.email || '').trim();
+      if (!body.name) { status.textContent = 'Add your name first.'; return; }
+      if (!body.phone && !body.email) { status.textContent = 'Add a phone number or an email so I can reach you.'; return; }
+      if (body.company_site) return; // honeypot, bots fill this
+      body.source = document.documentElement.dataset.design || '';
+      const btn = $('button[type=submit]', form);
+      btn.disabled = true;
+      status.textContent = 'Sending...';
+      try {
+        const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error('bad status ' + r.status);
+        form.reset();
+        form.classList.add('sent');
+        status.textContent = "Got it, I'll be in touch soon.";
+        document.dispatchEvent(new CustomEvent('card:lead'));
+      } catch (err) {
+        status.textContent = "Couldn't send right now. Text me at (773) 786-1127 instead.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // entrance: add class after first paint so css transitions run
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+}

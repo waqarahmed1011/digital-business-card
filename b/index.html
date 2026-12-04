@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-design="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waqar Ahmed | JBW Tech</title>
+<meta name="description" content="Waqar Ahmed, AI Automation Consultant at JBW Tech. Save my contact in one tap.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,700;125,900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: loud, friendly, a little cheeky. the card people show their friend
+IDEA: a sticker sheet. everything is a die cut sticker slapped on a yellow board
+PICTURE: banner of bouncing robot gears and sparks, headshot as a thick white outlined sticker
+COLOUR and TYPE: sun yellow board, hard black ink, hot pink and cobalt stickers. Archivo wide 900
+LAYOUT: one phone screen, chunky blocks with hard offset shadows that press in on tap
+*/
+:root{
+  --bg:#ffd23f;--ink:#111;--paper:#fffdf5;--pink:#ff4fa3;--blue:#2f6bff;--red:#ff5a36;--mute:#4a4433;
+  --gap:clamp(8px,1.5dvh,14px);--sh:4px 4px 0 var(--ink);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.4 Archivo,system-ui,sans-serif;font-stretch:112%;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.page{max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:var(--gap);
+  padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+
+/* chunky shared block */
+.blk{background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
+a.blk:active,button.blk:active,.press:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+
+/* banner */
+.banner{position:relative;height:clamp(96px,17dvh,160px);background:var(--blue);overflow:hidden;border-radius:22px}
+.banner svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.logo{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;background:var(--paper);border:2.5px solid var(--ink);border-radius:12px;padding:4px 10px 4px 5px;font-weight:900;font-stretch:125%;font-size:14px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+.logo b{display:grid;place-items:center;height:24px;padding:0 5px;border-radius:8px;background:var(--pink);color:var(--ink);font-size:10px}
+.top-share{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--paper);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.float{animation:bob 3s ease-in-out infinite}
+.float.f2{animation-duration:3.8s;animation-delay:-1s}.float.f3{animation-duration:2.6s;animation-delay:-.4s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(8deg)}}
+.spin{transform-origin:center;transform-box:fill-box;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* identity */
+.id{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:calc(-1 * clamp(44px,7dvh,62px));padding:0 6px;position:relative}
+.ph{width:clamp(92px,14dvh,118px);aspect-ratio:1;border-radius:50%;background:var(--red);border:5px solid var(--paper);outline:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;transform:rotate(-4deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.ph:active,.ph.wob{transform:rotate(6deg) scale(1.06)}
+.name{padding-top:clamp(40px,6.4dvh,58px)}
+.name h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(24px,3.7dvh,30px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+.tag{display:inline-block;margin-top:6px;background:var(--pink);border:2px solid var(--ink);border-radius:8px;padding:2px 7px;font-size:12px;font-weight:700;transform:rotate(1.5deg)}
+.co{display:block;font-size:12.5px;margin-top:4px;color:var(--mute)}
+
+.bio{margin:0;font-size:14px;line-height:1.4;padding:10px 12px}
+.bio b{background:linear-gradient(transparent 55%,rgba(255,79,163,.45) 55%)}
+
+/* services marquee */
+.svc{margin:0 -14px;overflow:hidden;padding:4px 0}
+.svc ul{display:flex;gap:8px;list-style:none;margin:0;padding:0 14px;width:max-content;animation:slide 34s linear infinite}
+.svc li{white-space:nowrap;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;border:2px solid var(--ink);background:var(--paper)}
+.svc li:nth-child(3n+1){background:var(--blue);color:#fff}
+.svc li:nth-child(3n+2){background:var(--pink)}
+.svc li:nth-child(odd){transform:rotate(-2deg)}.svc li:nth-child(even){transform:rotate(2deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* actions */
+.save{display:flex;align-items:center;justify-content:center;gap:10px;height:clamp(52px,7.6dvh,60px);border-radius:18px;background:var(--ink);color:var(--bg);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--pink);font-weight:900;font-stretch:125%;font-size:17px;text-transform:uppercase;transition:transform .12s,box-shadow .12s}
+.save:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--pink)}
+.save svg{animation:nudge 1.8s 1.5s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(-3px) rotate(-8deg)}90%{transform:translateY(0) rotate(6deg)}}
+.row2{display:grid;grid-template-columns:1fr auto;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 14px;font-weight:700;font-size:14.5px}
+.btn.pk{background:var(--pink)}
+.btn.sq{width:48px;padding:0;background:var(--blue);color:#fff}
+
+/* contact rows */
+.item{display:flex;align-items:center;gap:10px;padding:0 4px 0 8px;min-height:clamp(50px,7.2dvh,58px)}
+.item a{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;overflow:hidden}
+.item .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;border:2px solid var(--ink);flex:none}
+.item:nth-child(1) .ic{background:var(--bg)}.item:nth-child(2) .ic{background:var(--blue);color:#fff}
+.item .t{display:flex;flex-direction:column;line-height:1.15;overflow:hidden}
+.item .t small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.item .t span{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list{padding:2px 0}
+.list .item+.item{border-top:2px dashed rgba(17,17,17,.25)}
+.cp{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+.cp:active{background:var(--bg)}
+.cp .ok{display:none}.cp.done .ok{display:block;color:#0a8f4a}.cp.done .no{display:none}
+
+/* dock */
+.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:auto}
+.dock .blk{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;font-size:11.5px;font-weight:700;border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
+.dock .blk:nth-child(1){background:#7ee38a}.dock .blk:nth-child(3){background:#9fd0ff}
+
+/* entrance: stickers slap on */
+.pop{opacity:0;transform:scale(.6) rotate(-6deg);transition:opacity .25s,transform .55s cubic-bezier(.3,1.7,.5,1);transition-delay:calc(var(--d,0) * 75ms + 100ms)}
+.ready .pop{opacity:1;transform:none}
+.ready .ph.pop{transform:rotate(-4deg)}
+
+/* confetti */
+.conf{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.conf i{position:absolute;width:10px;height:14px;border:1.5px solid var(--ink);border-radius:2px;animation:fall 1.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* sheets */
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:460px;max-height:92dvh;border:0;padding:0;background:transparent;color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(17,17,17,.45);opacity:0;transition:opacity .25s}
+dialog.sheet.open::backdrop{opacity:1}
+.sh{background:var(--paper);border:2.5px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .38s cubic-bezier(.3,1.3,.5,1)}
+dialog.open .sh{transform:none}
+.grab{width:40px;height:5px;border-radius:4px;background:var(--ink);margin:0 auto 12px}
+.sh h2{margin:0 0 2px;font-weight:900;font-stretch:125%;font-size:21px;text-transform:uppercase}
+.sh p.sub{margin:0 0 12px;font-size:13.5px;color:var(--mute)}
+.sh label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
+.sh input,.sh textarea{width:100%;font:500 16px Archivo,sans-serif;padding:11px 13px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);outline:none}
+.sh input:focus,.sh textarea:focus{box-shadow:3px 3px 0 var(--pink)}
+.sh textarea{resize:none;height:72px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hp{position:absolute;left:-9999px}
+.form-status{min-height:20px;font-size:13px;font-weight:700;margin:10px 0 0}
+.sh .save{width:100%;margin-top:14px}
+.x{position:absolute;right:12px;top:10px;width:44px;height:44px;display:grid;place-items:center}
+.qrbox{display:grid;place-items:center;padding:16px;border-radius:18px;background:var(--bg);border:2.5px solid var(--ink);margin:6px 0 12px}
+.qrbox img{width:min(60vw,230px);aspect-ratio:1}
+.qrurl{text-align:center;font-weight:900;font-stretch:125%;margin:0 0 6px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px) rotate(-2deg);background:var(--pink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s cubic-bezier(.3,1.6,.5,1);z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pop{opacity:1;transform:none}
+}
+@media (max-height:700px){.bio{font-size:13px;padding:7px 10px}.co{display:none}.item{min-height:48px}}
+@media (max-height:600px){.bio{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4M17 21h.01"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.3-1.3-1.8-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.8z"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="gear" viewBox="-50 -50 100 100"><path d="M-6-46h12l2 12 9 4 10-7 9 9-7 10 4 9 12 2v12l-12 2-4 9 7 10-9 9-10-7-9 4-2 12h-12l-2-12-9-4-10 7-9-9 7-10-4-9-12-2v-12l12-2 4-9-7-10 9-9 10 7 9-4z" fill="currentColor" stroke="#111" stroke-width="5"/><circle r="14" fill="#2f6bff" stroke="#111" stroke-width="5"/></symbol>
+  <symbol id="spark" viewBox="-20 -20 40 40"><path d="M0-18 5-5 18 0 5 5 0 18-5 5-18 0-5-5z" fill="currentColor" stroke="#111" stroke-width="3" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="banner pop" style="--d:0">
+    <svg class="bg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="350" cy="140" r="80" fill="#ff4fa3" stroke="#111" stroke-width="3"/>
+      <path d="M-10 120 Q 60 80 120 118 T 250 112" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linecap="round"/>
+      <g class="float"><use href="#gear" x="200" y="18" width="70" height="70" class="spin" style="color:#ffd23f"/></g>
+      <g class="float f2"><use href="#gear" x="285" y="58" width="44" height="44" class="spin" style="color:#fffdf5;animation-direction:reverse"/></g>
+      <g class="float f3"><use href="#spark" x="150" y="70" width="30" height="30" style="color:#fffdf5"/></g>
+      <g class="float"><use href="#spark" x="335" y="8" width="24" height="24" style="color:#ffd23f"/></g>
+      <g class="float f2"><use href="#spark" x="250" y="105" width="20" height="20" style="color:#ff5a36"/></g>
+    </svg>
+    <div class="logo"><b>JBW</b>TECH</div>
+    <button class="top-share press" data-share aria-label="Share this card"><svg class="i"><use href="#i-share"/></svg></button>
+  </header>
+
+  <section class="id">
+    <button class="ph pop" style="--d:1" id="ph" aria-label="Wave hello"><img src="../assets/photo-b.webp" alt="Waqar Ahmed" width="320" height="320"></button>
+    <div class="name pop" style="--d:2">
+      <h1>Waqar<br>Ahmed</h1>
+      <span class="tag">AI Automation Consultant</span>
+      <span class="co">at JBW Tech</span>
+    </div>
+  </section>
+
+  <p class="bio blk pop" style="--d:3">I make local businesses <b>run on autopilot</b>: leads followed up, calls booked, invoices sent. And when no tool fits, I build you one.</p>
+
+  <div class="svc pop" style="--d:4" aria-label="Services"><ul id="svc"></ul></div>
+
+  <a class="save pop" style="--d:5" href="../assets/waqar-ahmed-b.vcf" download="Waqar-Ahmed.vcf" data-save>
+    <svg class="i"><use href="#i-plus"/></svg>Save my contact
+  </a>
+
+  <div class="row2 pop" style="--d:6">
+    <button class="btn blk pk" data-sheet="exchange"><svg class="i"><use href="#i-swap"/></svg>Swap contact info</button>
+    <button class="btn blk sq" data-sheet="qr" aria-label="Show QR code"><svg class="i"><use href="#i-qr"/></svg></button>
+  </div>
+
+  <div class="list blk pop" style="--d:7">
+    <div class="item">
+      <a href="tel:+17737861127"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span class="t"><small>Call me</small><span>(773) 786-1127</span></span></a>
+      <button class="cp" data-copy="+17737861127" data-label="number" aria-label="Copy phone number"><svg class="i no"><use href="#i-copy"/></svg><svg class="i ok"><use href="#i-check"/></svg></button>
+    </div>
+    <div class="item">
+      <a href="mailto:waqar.ah1011@gmail.com"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><span class="t"><small>Email me</small><span>waqar.ah1011@gmail.com</span></span></a>
+      <button class="cp" data-copy="waqar.ah1011@gmail.com" data-label="email" aria-label="Copy email"><svg class="i no"><use href="#i-copy"/></svg><svg class="i ok"><use href="#i-check"/></svg></button>
+    </div>
+  </div>
+
+  <nav class="dock pop" style="--d:8" aria-label="More ways to reach me">
+    <a class="blk" href="https://wa.me/17737861127"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a class="blk" href="sms:+17737861127"><svg class="i"><use href="#i-sms"/></svg>Text</a>
+    <a class="blk" href="https://jbwtech.co"><svg class="i"><use href="#i-web"/></svg>Website</a>
+    <button class="blk" data-share><svg class="i"><use href="#i-share"/></svg>Share</button>
+  </nav>
+</main>
+
+<dialog class="sheet" id="exchange" aria-labelledby="ex-h">
+  <div class="sh">
+    <div class="grab"></div>
+    <button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2 id="ex-h">Your turn</h2>
+    <p class="sub">Drop your details and I'll hit you back within a day.</p>
+    <form id="lead" novalidate>
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <div class="two">
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <label for="f-msg">What are you working on? (optional)</label>
+      <textarea id="f-msg" name="message" maxlength="500"></textarea>
+      <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="save" type="submit">Send it</button>
+      <a class="btn blk" id="book" href="#" hidden style="margin-top:10px"><svg class="i"><use href="#i-cal"/></svg>Or book a call</a>
+      <p class="form-status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="qr" aria-labelledby="qr-h">
+  <div class="sh">
+    <div class="grab"></div>
+    <button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2 id="qr-h">Scan me</h2>
+    <p class="sub">No tap? No problem. Point your camera here.</p>
+    <div class="qrbox"><img src="../assets/qr.svg" alt="QR code for card.jbwtech.co"></div>
+    <p class="qrurl">CARD.JBWTECH.CO</p>
+  </div>
+</dialog>
+
+<script src="../assets/card.js"></script>
+<script>
+{
+  const services = ['AI automation','Workflow automation','AI chatbots','AI voice agents','CRM setup','Lead follow up systems','Appointment booking','Email and SMS automation','Custom web apps','Websites and landing pages','Mobile apps','API integrations','Internal tools and dashboards','Data scraping and pipelines'];
+  const li = services.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('svc').innerHTML = li + li.replace(/<li>/g, '<li aria-hidden="true">');
+
+  // headshot wobbles when tapped
+  const ph = document.getElementById('ph');
+  ph.addEventListener('click', () => {
+    ph.classList.add('wob');
+    setTimeout(() => ph.classList.remove('wob'), 380);
+  });
+
+  // confetti when someone saves the contact or sends the form
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const burst = () => {
+    if (reduce) return;
+    const box = document.createElement('div');
+    box.className = 'conf';
+    const colors = ['#ff4fa3', '#2f6bff', '#ff5a36', '#7ee38a', '#fffdf5'];
+    const cx = innerWidth / 2, cy = innerHeight * 0.55;
+    let html = '';
+    for (let n = 0; n < 36; n++) {
+      const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220;
+      html += `<i style="left:${cx}px;top:${cy}px;background:${colors[n % 5]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d + 160}px;--r:${Math.random() * 720 - 360}deg"></i>`;
+    }
+    box.innerHTML = html;
+    document.body.append(box);
+    setTimeout(() => box.remove(), 1500);
+  };
+  document.addEventListener('card:saved', burst);
+  document.addEventListener('card:lead', burst);
+}
+</script>
+</body>
+</html>
