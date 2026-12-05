@@ -103,7 +103,7 @@
     done.className = 'done-panel';
     done.hidden = true;
     done.setAttribute('role', 'status');
-    done.innerHTML = '<span class="done-check"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3></h3><p>Your info is on its way to me. I\'ll reach out within a day.</p><button class="save" type="button">Done</button>';
+    done.innerHTML = '<span class="done-check"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3></h3><p>Your info is on its way to me. I\'ll reach out soon.</p><button class="save" type="button">Done</button>';
     form.after(done);
     const showDone = (first) => {
       $('h3', done).textContent = first ? 'Thanks, ' + first + '!' : 'Thanks!';
