@@ -17,7 +17,7 @@
 /*
 VOICE: steady, trustworthy, the operator you hand the keys to
 IDEA: the owner's whole operation as a live workflow: everything comes in, AI handles it, everything gets done
-PICTURE: white banner with the original flow line: new lead > AI > booked > CRM, cobalt pulses running along it
+PICTURE: white banner flow line: web form, new lead and missed call feed an AI agent that fans out to booked, follow-up, CRM, invoice and review, navy pulses running along it
 COLOUR and TYPE: soft grey paper, deep navy, white, one green for "done". Hanken Grotesk
 LAYOUT: one phone screen. banner, portrait reveal, service ticker, save, exchange, contact rows, dock
 */
@@ -121,11 +121,12 @@ dialog.open .sh{transform:none}
 .banner{background:#fff;border-bottom:1px solid var(--line)}
 .banner svg.flow{position:absolute;inset:0;width:100%;height:100%}
 .flow .edge{stroke:#d9d7cf;stroke-width:1.2;fill:none}
-.flow .pulse{stroke:#2448ff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:14 400;stroke-dashoffset:414;animation:run 3.6s cubic-bezier(.6,0,.3,1) infinite}
-.flow .pulse.p2{animation-delay:1.2s}.flow .pulse.p3{animation-delay:2.4s}
+.flow .pulse{stroke:#14284b;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:5 105;stroke-dashoffset:110;animation:run 3.6s cubic-bezier(.6,0,.3,1) infinite}
 .flow .node{fill:#fff;stroke:#cfccc3;stroke-width:1.2}
+.flow .node.hub{stroke:#14284b;stroke-opacity:.35}
 .flow .lbl{font:500 9px var(--font),sans-serif;fill:#8a8b90;letter-spacing:.02em}
-.flow .hot{fill:#2448ff}
+.flow .hot{fill:#14284b}
+.flow .dot{fill:#cfccc3}
 @keyframes run{to{stroke-dashoffset:0}}
 
 
@@ -158,21 +159,44 @@ dialog.open .sh{transform:none}
   <header class="banner">
     <div class="logo"><b>JBW</b>Tech</div>
     <svg class="flow" viewBox="0 -40 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="edge" d="M40 112 C 110 112, 110 62, 180 62 S 260 112, 330 112"/>
-      <path class="edge" d="M180 62 C 230 62, 240 30, 300 30 S 360 46, 400 46"/>
-      <path class="edge" d="M-10 80 C 20 80, 20 112, 40 112"/>
-      <path class="pulse" d="M40 112 C 110 112, 110 62, 180 62 S 260 112, 330 112"/>
-      <path class="pulse p2" d="M180 62 C 230 62, 240 30, 300 30 S 360 46, 400 46"/>
-      <path class="pulse p3" d="M-10 80 C 20 80, 20 112, 40 112 C 110 112, 110 62, 180 62"/>
+      <path class="edge" d="M38 40 C 105 40, 105 82, 175 82"/>
+      <path class="edge" d="M38 82 C 105 82, 105 82, 175 82"/>
+      <path class="edge" d="M38 124 C 105 124, 105 82, 175 82"/>
+      <path class="edge" d="M175 82 C 240 82, 240 -8, 310 -8"/>
+      <path class="edge" d="M175 82 C 240 82, 240 32, 310 32"/>
+      <path class="edge" d="M175 82 C 240 82, 240 72, 310 72"/>
+      <path class="edge" d="M175 82 C 240 82, 240 112, 310 112"/>
+      <path class="edge" d="M175 82 C 240 82, 240 152, 310 152"/>
+      <path class="edge" d="M-10 26 C 15 26, 15 40, 38 40"/>
+      <path class="edge" d="M-10 70 C 15 70, 15 82, 38 82"/>
+      <path class="edge" d="M-10 134 C 15 134, 15 124, 38 124"/>
+      <path class="edge" d="M358 -8 C 383 -8, 388 0, 410 0"/>
+      <path class="edge" d="M349 72 C 374 72, 379 80, 410 80"/>
+      <path class="edge" d="M358 152 C 383 152, 388 160, 410 160"/>
+      <path class="pulse" pathLength="100" style="animation-delay:0.00s" d="M38 40 C 105 40, 105 82, 175 82 C 240 82, 240 -8, 310 -8"/>
+      <path class="pulse" pathLength="100" style="animation-delay:0.72s" d="M38 82 C 105 82, 105 82, 175 82 C 240 82, 240 72, 310 72"/>
+      <path class="pulse" pathLength="100" style="animation-delay:1.44s" d="M38 124 C 105 124, 105 82, 175 82 C 240 82, 240 32, 310 32"/>
+      <path class="pulse" pathLength="100" style="animation-delay:2.16s" d="M38 82 C 105 82, 105 82, 175 82 C 240 82, 240 112, 310 112"/>
+      <path class="pulse" pathLength="100" style="animation-delay:2.88s" d="M38 40 C 105 40, 105 82, 175 82 C 240 82, 240 152, 310 152"/>
       <g>
-        <circle class="node" cx="40" cy="112" r="9"/><circle class="hot" cx="40" cy="112" r="3"/>
-        <text class="lbl" x="52" y="132">new lead</text>
-        <circle class="node" cx="180" cy="62" r="11"/><circle class="hot" cx="180" cy="62" r="4"/>
-        <text class="lbl" x="164" y="88">AI</text>
-        <circle class="node" cx="300" cy="30" r="8"/>
-        <text class="lbl" x="262" y="20">booked</text>
-        <circle class="node" cx="330" cy="112" r="9"/>
-        <text class="lbl" x="344" y="116">CRM</text>
+        <circle class="node" cx="38" cy="40" r="8"/><circle class="hot" cx="38" cy="40" r="2.8"/>
+        <text class="lbl" x="50" y="59">web form</text>
+        <circle class="node" cx="38" cy="82" r="8"/><circle class="hot" cx="38" cy="82" r="2.8"/>
+        <text class="lbl" x="50" y="101">new lead</text>
+        <circle class="node" cx="38" cy="124" r="8"/><circle class="hot" cx="38" cy="124" r="2.8"/>
+        <text class="lbl" x="50" y="143">missed call</text>
+        <circle class="node hub" cx="175" cy="82" r="13"/><circle class="hot" cx="175" cy="82" r="4.5"/>
+        <text class="lbl" x="158" y="110">AI agent</text>
+        <circle class="node" cx="310" cy="-8" r="7"/><circle class="dot" cx="310" cy="-8" r="2"/>
+        <text class="lbl" x="322" y="-5">booked</text>
+        <circle class="node" cx="310" cy="32" r="7"/><circle class="dot" cx="310" cy="32" r="2"/>
+        <text class="lbl" x="322" y="35">follow-up</text>
+        <circle class="node" cx="310" cy="72" r="7"/><circle class="dot" cx="310" cy="72" r="2"/>
+        <text class="lbl" x="322" y="75">CRM</text>
+        <circle class="node" cx="310" cy="112" r="7"/><circle class="dot" cx="310" cy="112" r="2"/>
+        <text class="lbl" x="322" y="115">invoice</text>
+        <circle class="node" cx="310" cy="152" r="7"/><circle class="dot" cx="310" cy="152" r="2"/>
+        <text class="lbl" x="322" y="155">review</text>
       </g>
     </svg>
   </header>
