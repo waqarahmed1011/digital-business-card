@@ -3,7 +3,8 @@
 {
   // which card this is: the main one or the /health conference version
   const isHealth = location.pathname.startsWith('/health');
-  const CARD_URL = 'https://card.jbwtech.co' + (isHealth ? '/health' : '');
+  // use whatever address the card was opened on, so sharing works before and after the custom domain is set up
+  const CARD_URL = location.origin + (isHealth ? '/health' : '/');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 

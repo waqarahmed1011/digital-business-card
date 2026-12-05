@@ -10,7 +10,7 @@ Tap-to-open digital business card for Waqar Ahmed. Hosted on Netlify (project `j
 
 ## URLs to write
 - NFC tag: `https://card.jbwtech.co/?t=nfc`
-- QR code (already baked into `qr.svg`): `https://card.jbwtech.co/?t=qr`
+- QR code (already baked into `qr.svg`): `https://jbwtech-card.netlify.app/?t=qr` (switch to card.jbwtech.co once DNS is live)
 
 ## Exchange form
 Netlify Forms (form name `exchange`). Submissions live under Forms in the Netlify dashboard (CSV export there). Email alerts are set in Forms > Form notifications.
@@ -19,5 +19,5 @@ Netlify Forms (form name `exchange`). Submissions live under Forms in the Netlif
 When you have a Calendly or Cal.com link, set the `href` on `#book` and remove its `hidden` attribute.
 
 ## Healthcare version (/health)
-`public/health/index.html` is the conference version: healthcare banner, clinic services, "BAA available" line, its own vCard (`waqar-ahmed-health.vcf`), QR (`qr-health.svg`, opens `/health?t=qr`) and its own form (`exchange-health`) so those leads stay separate.
+`public/health/index.html` is the conference version: healthcare banner, clinic services, "BAA available" line, its own vCard (`waqar-ahmed-health.vcf`), QR (`qr-health.svg`, opens `jbwtech-card.netlify.app/health?t=qr`) and its own form (`exchange-health`) so those leads stay separate.
 - NFC tag for an event: `https://card.jbwtech.co/health?t=nfc`
