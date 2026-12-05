@@ -96,6 +96,23 @@
   const form = $('#lead');
   if (form) {
     const status = $('.form-status', form);
+    const sheet = form.closest('dialog');
+
+    // big obvious thank you in place of the form, the small status line was easy to miss
+    const done = document.createElement('div');
+    done.className = 'done-panel';
+    done.hidden = true;
+    done.setAttribute('role', 'status');
+    done.innerHTML = '<span class="done-check"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3></h3><p>Your info is on its way to me. I\'ll reach out within a day.</p><button class="save" type="button">Done</button>';
+    form.after(done);
+    const showDone = (first) => {
+      $('h3', done).textContent = first ? 'Thanks, ' + first + '!' : 'Thanks!';
+      form.hidden = true;
+      done.hidden = false;
+    };
+    $('button', done).addEventListener('click', () => closeSheet(sheet));
+    // put the form back for the next time the sheet opens
+    sheet.addEventListener('close', () => { form.hidden = false; done.hidden = true; });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = new FormData(form);
@@ -109,11 +126,18 @@
       status.textContent = 'Sending...';
       try {
         // netlify forms only accepts url encoded bodies, not json
-        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(f).toString() });
-        if (!r.ok) throw new Error('bad status ' + r.status);
+        const body = new URLSearchParams(f).toString();
+        const post = (url) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+          .then((r) => { if (!r.ok) throw new Error(url + ' ' + r.status); });
+        // send to netlify forms (email alert) and to our own backup at the same time,
+        // so a spam flag on netlify's side can't lose the lead. one getting through is enough
+        const results = await Promise.allSettled([post('/'), post('/api/lead')]);
+        if (!results.some((r) => r.status === 'fulfilled')) throw new Error('both failed');
+        const first = (f.get('name') || '').split(' ')[0];
         form.reset();
-        form.classList.add('sent');
-        status.textContent = "Got it, I'll be in touch soon.";
+        status.textContent = '';
+        showDone(first);
+        if (navigator.vibrate) navigator.vibrate(18);
         document.dispatchEvent(new CustomEvent('card:lead'));
       } catch (err) {
         status.textContent = "Couldn't send right now. Text me at (773) 786-1127 instead.";
