@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-design="b">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Waqar Ahmed | JBW Tech</title>
 <meta name="description" content="Waqar Ahmed, AI Automation Consultant at JBW Tech. Save my contact in one tap.">
 <meta name="theme-color" content="#14284b">
+<meta property="og:title" content="Waqar Ahmed | JBW Tech">
+<meta property="og:description" content="AI Automation Consultant. Save my contact in one tap.">
+<meta property="og:image" content="https://card.jbwtech.co/assets/vcard.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314284b'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='11' fill='white' text-anchor='middle'%3EJBW%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: steady, trustworthy, the operator you hand the keys to
-IDEA: the owner's daily to-do list, getting done without them
-PICTURE: navy banner with a white task card that checks itself off and refills
-COLOUR and TYPE: soft grey paper, deep navy, white. Hanken Grotesk
-LAYOUT: one phone screen. banner, portrait reveal, ticker, save, exchange, contact rows, dock
+IDEA: the owner's whole operation as a live workflow: everything comes in, AI handles it, everything gets done
+PICTURE: navy banner where leads from the website, calls and texts flow into an AI hub that fires out to booked calls, CRM, invoices and reviews
+COLOUR and TYPE: soft grey paper, deep navy, white, one green for "done". Hanken Grotesk
+LAYOUT: one phone screen. banner, portrait reveal, service ticker, save, exchange, contact rows, dock
 */
 :root{--bg:#eff1f4;--card:#fafbfc;--ink:#121826;--mute:#5e6673;--line:#dde1e7;--acc:#1b3566;--acc2:#e2e7f0;--glow:rgba(90,130,220,.7);--btn:#14284b;--btnshadow:rgba(20,40,75,.8);--bannerbg:#14284b;--logoink:#fff;--logobg:#fff;--logobink:#14284b;--phbg:linear-gradient(160deg,#e4e8ef,#cdd4df);--font:"Hanken Grotesk";--r:16px;--gap:clamp(10px,2.2dvh,20px);color-scheme:light}
 
@@ -113,29 +117,49 @@ dialog.open .sh{transform:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-/* banner: checklist that ticks itself */
 
 .banner{background:var(--bannerbg)}
-.banner::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 120% at 100% 0%,rgba(120,150,210,.28),transparent 60%),repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.04) 27px 28px)}
-.todo{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));bottom:14px;width:min(240px,60%);background:#fff;border-radius:14px;padding:11px 12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden}
-.todo-h{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#121826;padding-bottom:8px;border-bottom:1px solid #eceef2;margin-bottom:6px}
-.todo-h em{font-style:normal;font-weight:600;color:#5f6672;display:flex;align-items:center;gap:5px}
-.todo-h em i{width:6px;height:6px;border-radius:50%;background:#1fbf6b}
-.todo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.todo li{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:#121826;padding:5px 0;white-space:nowrap;overflow:hidden;transition:opacity .4s,transform .4s}
-.todo li.in{opacity:0;transform:translateY(8px)}
-.todo li .bx{width:16px;height:16px;border-radius:5px;border:1.5px solid #c5cad4;flex:none;display:grid;place-items:center;transition:background .25s,border-color .25s}
-.todo li .bx svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .1s}
-.todo li span{overflow:hidden;text-overflow:ellipsis}
-.todo li.done .bx{background:var(--acc);border-color:var(--acc)}
-.todo li.done .bx svg{stroke-dashoffset:0}
-.todo li.done span{color:#8a909b;text-decoration:line-through;text-decoration-color:#b5bac4}
+.glow{position:absolute;inset:0;background:
+  radial-gradient(60% 90% at 45% 50%,rgba(70,120,255,.28),transparent 65%),
+  radial-gradient(90% 120% at 100% 0%,rgba(120,150,210,.22),transparent 60%),
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/18px 18px}
+.flow{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 34px);bottom:6px;width:100%;height:calc(100% - 40px - env(safe-area-inset-top))}
+.flow .edge{fill:none;stroke:rgba(190,208,245,.22);stroke-width:1.3}
+.flow .ant{fill:none;stroke:rgba(190,208,245,.35);stroke-width:1.3;stroke-dasharray:2 7;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-18}}
+.flow .pulse{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:16 200;stroke-dashoffset:16;animation:travel 6.4s cubic-bezier(.5,0,.4,1) infinite;animation-delay:var(--t)}
+.flow .pulse.in{stroke:#9db6ff}
+.flow .pulse.out{stroke:#4ade80;filter:drop-shadow(0 0 4px rgba(74,222,128,.7))}
+@keyframes travel{0%{stroke-dashoffset:16}15%{stroke-dashoffset:-100}100%{stroke-dashoffset:-100}}
+.flow .chip{fill:rgba(255,255,255,.07);stroke:rgba(190,208,245,.25);stroke-width:1}
+.flow text{font:600 10.5px var(--font),sans-serif;fill:#e4ebf8}
+.flow .ndot{fill:#14284b;stroke:#9db6ff;stroke-width:1.6}
+.flow .src .ndot{animation:fire 6.4s infinite;animation-delay:var(--t)}
+@keyframes fire{0%{fill:#9db6ff}10%,100%{fill:#14284b}}
+.flow .dst .ndot{animation:lit 6.4s infinite;animation-delay:var(--t)}
+.flow .dst .chip{animation:litchip 6.4s infinite;animation-delay:var(--t)}
+@keyframes lit{0%,62%{fill:#4ade80;stroke:#4ade80}70%,100%{fill:#14284b;stroke:#9db6ff}}
+@keyframes litchip{0%,62%{fill:rgba(74,222,128,.14);stroke:rgba(74,222,128,.55)}70%,100%{fill:rgba(255,255,255,.07);stroke:rgba(190,208,245,.25)}}
+.flow .tick{fill:none;stroke:#4ade80;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:tick 6.4s infinite;animation-delay:var(--t)}
+@keyframes tick{0%{stroke-dashoffset:1}5%,62%{stroke-dashoffset:0}70%,100%{stroke-dashoffset:1}}
+.flow .hub .orbit{fill:none;stroke:rgba(157,182,255,.45);stroke-width:1;stroke-dasharray:3 5;transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flow .hub .burst{fill:none;stroke:#9db6ff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:burst 6.4s ease-out infinite;animation-delay:1.25s}
+@keyframes burst{0%{opacity:.8;transform:scale(1)}14%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
+.flow .spark{fill:#fff;transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.78) rotate(45deg)}}
+.flow .hublbl{font-size:10px;font-weight:600;fill:#9db6ff}
+@media (prefers-reduced-motion:reduce){
+  .flow .dst .ndot{fill:#4ade80;stroke:#4ade80}.flow .dst .chip{fill:rgba(74,222,128,.14)}.flow .tick{stroke-dashoffset:0}
+}
 
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}.ph img{clip-path:none}.badge{transform:none}
 }
+/* netlify free plan injects a badge that covers the bottom buttons */
+#nl-badge-frame{display:none!important}
 </style>
 </head>
 <body>
@@ -158,16 +182,30 @@ dialog.open .sh{transform:none}
 <main class="page">
   <header class="banner">
     <div class="logo"><b>JBW</b>Tech</div>
-    <div class="todo" aria-hidden="true">
-      <div class="todo-h"><span>Today's operations</span><em><i></i><b id="cnt">0</b> handled</em></div>
-      <ul id="todo"></ul>
-    </div>
+    <div class="glow" aria-hidden="true"></div>
+    <svg class="flow" viewBox="22 14 376 152" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Leads from your website, calls and texts flow through AI into booked calls, CRM updates, invoices and review requests">
+      <defs>
+        <radialGradient id="hubg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#5b86ff"/><stop offset="1" stop-color="#2448d8"/></radialGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <path class="edge" d="M47 48 C94 48 94 88 142 88"/><path class="edge" d="M47 86 C94 86 94 88 142 88"/><path class="edge" d="M47 124 C94 124 94 88 142 88"/><path class="edge" d="M194 88 C230 88 230 30 265 30"/><path class="edge" d="M194 88 C230 88 230 70 265 70"/><path class="edge" d="M194 88 C230 88 230 110 265 110"/><path class="edge" d="M194 88 C230 88 230 150 265 150"/>
+      <g class="ants"><path class="ant" d="M47 48 C94 48 94 88 142 88"/><path class="ant" d="M47 86 C94 86 94 88 142 88"/><path class="ant" d="M47 124 C94 124 94 88 142 88"/><path class="ant" d="M194 88 C230 88 230 30 265 30"/><path class="ant" d="M194 88 C230 88 230 70 265 70"/><path class="ant" d="M194 88 C230 88 230 110 265 110"/><path class="ant" d="M194 88 C230 88 230 150 265 150"/></g>
+      <path class="pulse in" pathLength="100" style="--t:0.20s" d="M47 48 C94 48 94 88 142 88"/><path class="pulse in" pathLength="100" style="--t:0.35s" d="M47 86 C94 86 94 88 142 88"/><path class="pulse in" pathLength="100" style="--t:0.50s" d="M47 124 C94 124 94 88 142 88"/><path class="pulse out" pathLength="100" style="--t:1.55s" d="M194 88 C230 88 230 30 265 30"/><path class="pulse out" pathLength="100" style="--t:1.87s" d="M194 88 C230 88 230 70 265 70"/><path class="pulse out" pathLength="100" style="--t:2.19s" d="M194 88 C230 88 230 110 265 110"/><path class="pulse out" pathLength="100" style="--t:2.51s" d="M194 88 C230 88 230 150 265 150"/>
+      <g class="src" style="--t:0.20s"><circle class="ndot" cx="40" cy="48" r="6"/><rect class="chip" x="52" y="37" width="91" height="22" rx="11"/><text x="61" y="52">Website form</text></g><g class="src" style="--t:0.35s"><circle class="ndot" cx="40" cy="86" r="6"/><rect class="chip" x="52" y="75" width="85" height="22" rx="11"/><text x="61" y="90">Missed call</text></g><g class="src" style="--t:0.50s"><circle class="ndot" cx="40" cy="124" r="6"/><rect class="chip" x="52" y="113" width="91" height="22" rx="11"/><text x="61" y="128">Text message</text></g><g class="dst" style="--t:2.50s"><circle class="ndot" cx="272" cy="30" r="6"/><rect class="chip" x="284" y="19" width="97" height="22" rx="11"/><text x="293" y="34">Call booked</text><path class="tick" pathLength="1" d="M368 30 l3 3 l5 -6"/></g><g class="dst" style="--t:2.82s"><circle class="ndot" cx="272" cy="70" r="6"/><rect class="chip" x="284" y="59" width="97" height="22" rx="11"/><text x="293" y="74">CRM updated</text><path class="tick" pathLength="1" d="M368 70 l3 3 l5 -6"/></g><g class="dst" style="--t:3.14s"><circle class="ndot" cx="272" cy="110" r="6"/><rect class="chip" x="284" y="99" width="103" height="22" rx="11"/><text x="293" y="114">Invoice sent</text><path class="tick" pathLength="1" d="M374 110 l3 3 l5 -6"/></g><g class="dst" style="--t:3.46s"><circle class="ndot" cx="272" cy="150" r="6"/><rect class="chip" x="284" y="139" width="103" height="22" rx="11"/><text x="293" y="154">Review asked</text><path class="tick" pathLength="1" d="M374 150 l3 3 l5 -6"/></g>
+      <g class="hub">
+        <circle class="burst" cx="168" cy="88" r="26"/>
+        <circle class="orbit" cx="168" cy="88" r="34"/>
+        <circle cx="168" cy="88" r="26" fill="url(#hubg)" filter="url(#soft)" opacity=".7"/>
+        <circle cx="168" cy="88" r="24" fill="url(#hubg)" stroke="#9db6ff" stroke-width="1"/>
+        <path class="spark" d="M168 77 l2.6 7.4 7.4 2.6 -7.4 2.6 -2.6 7.4 -2.6 -7.4 -7.4 -2.6 7.4 -2.6z"/>
+        <text x="168" y="132" text-anchor="middle" class="hublbl">AI handles it</text>
+      </g>
+    </svg>
   </header>
 
   <section class="id">
     <div class="phw">
-      <div class="ph"><img src="../assets/photo-b.webp" alt="Waqar Ahmed" width="320" height="320"></div>
-      <span class="badge" aria-hidden="true">JBW</span>
+      <div class="ph"><img src="assets/photo-b.webp" alt="Waqar Ahmed" width="320" height="320"></div>
     </div>
     <div class="name rise" style="--d:2">
       <h1>Waqar Ahmed</h1>
@@ -177,7 +215,7 @@ dialog.open .sh{transform:none}
 
   <div class="svc rise" style="--d:3" aria-label="Services"><ul id="svc"></ul></div>
 
-  <a class="save rise" style="--d:4" href="../assets/waqar-ahmed.vcf" download="Waqar-Ahmed.vcf" data-save>
+  <a class="save rise" style="--d:4" href="assets/waqar-ahmed.vcf" download="Waqar-Ahmed.vcf" data-save>
     <svg class="i"><use href="#i-plus"/></svg>Save my contact
   </a>
 
@@ -211,7 +249,8 @@ dialog.open .sh{transform:none}
     <button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     <h2 id="ex-h">Swap info with me</h2>
     <p class="sub">Leave your details and I'll reach out within a day.</p>
-    <form id="lead" novalidate>
+    <form id="lead" name="exchange" method="POST" data-netlify="true" netlify-honeypot="company_site" novalidate>
+      <input type="hidden" name="subject" value="New card contact from %{siteName}">
       <label for="f-name">Name</label>
       <input id="f-name" name="name" autocomplete="name" required>
       <div class="two">
@@ -234,12 +273,12 @@ dialog.open .sh{transform:none}
     <button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     <h2 id="qr-h">Scan to open my card</h2>
     <p class="sub">For phones that don't do the tap.</p>
-    <div class="qrbox"><img src="../assets/qr.svg" alt="QR code for card.jbwtech.co"></div>
+    <div class="qrbox"><img src="assets/qr.svg" alt="QR code for card.jbwtech.co"></div>
     <p class="qrurl">card.jbwtech.co</p>
   </div>
 </dialog>
 
-<script src="../assets/card.js"></script>
+<script src="assets/card.js"></script>
 <script>
 {
   const services = ['AI Automation', 'Agentic Implementations', 'Web and App Development'];
@@ -247,22 +286,6 @@ dialog.open .sh{transform:none}
   document.getElementById('svc').innerHTML = one + one.replace(/<li>/g, '<li aria-hidden="true">');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   
-  const tasks = ['Reply to new website lead', 'Confirm tomorrow\'s appointments', 'Send this week\'s invoices', 'Chase an unpaid invoice', 'Ask happy customers for reviews', 'Follow up on open quotes', 'Answer a customer question', 'Update the customer list', 'Send the owner a daily summary'];
-  const ul = document.getElementById('todo'), cnt = document.getElementById('cnt');
-  const tick = '<svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg>';
-  const rows = Math.max(2, Math.min(5, Math.floor((ul.parentElement.clientHeight - 40) / 27)));
-  let next = 0, handled = 0;
-  const row = (t) => { const li = document.createElement('li'); li.innerHTML = '<span class="bx">' + tick + '</span><span></span>'; li.lastChild.textContent = t; return li; };
-  const fill = () => { while (ul.children.length < rows) { const li = row(tasks[next++ % tasks.length]); li.classList.add('in'); ul.append(li); requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove('in'))); } };
-  fill();
-  if (reduce) { [...ul.children].forEach(li => li.classList.add('done')); cnt.textContent = rows; }
-  else setInterval(() => {
-    const open = ul.querySelector('li:not(.done)');
-    if (open) { open.classList.add('done'); cnt.textContent = ++handled; return; }
-    const first = ul.firstElementChild; first.style.opacity = 0;
-    setTimeout(() => { first.remove(); fill(); }, 350);
-  }, 1300);
-
 }
 </script>
 

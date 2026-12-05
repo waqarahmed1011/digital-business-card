@@ -96,19 +96,17 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = new FormData(form);
-      const body = Object.fromEntries(f.entries());
-      body.name = (body.name || '').trim();
-      body.phone = (body.phone || '').trim();
-      body.email = (body.email || '').trim();
-      if (!body.name) { status.textContent = 'Add your name first.'; return; }
-      if (!body.phone && !body.email) { status.textContent = 'Add a phone number or an email so I can reach you.'; return; }
-      if (body.company_site) return; // honeypot, bots fill this
-      body.source = document.documentElement.dataset.design || '';
+      for (const k of ['name', 'phone', 'email']) f.set(k, (f.get(k) || '').trim());
+      if (!f.get('name')) { status.textContent = 'Add your name first.'; return; }
+      if (!f.get('phone') && !f.get('email')) { status.textContent = 'Add a phone number or an email so I can reach you.'; return; }
+      // netlify forms needs the form name in the body, it injects a hidden field at deploy but add it in case
+      if (!f.get('form-name')) f.set('form-name', form.getAttribute('name'));
       const btn = $('button[type=submit]', form);
       btn.disabled = true;
       status.textContent = 'Sending...';
       try {
-        const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        // netlify forms only accepts url encoded bodies, not json
+        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(f).toString() });
         if (!r.ok) throw new Error('bad status ' + r.status);
         form.reset();
         form.classList.add('sent');
@@ -121,6 +119,15 @@
       }
     });
   }
+
+  // tap counter: the nfc tag opens ?t=nfc and the qr code opens ?t=qr
+  // ping once per visit, then tidy the url so a shared link stays clean
+  const params = new URLSearchParams(location.search);
+  const src = ['nfc', 'qr'].includes(params.get('t')) ? params.get('t') : 'direct';
+  if (location.protocol === 'https:') {
+    fetch('/api/hit?src=' + src, { method: 'POST', keepalive: true }).catch(() => {});
+  }
+  if (params.has('t')) history.replaceState(null, '', location.pathname);
 
   // entrance: add class after first paint so css transitions run
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
