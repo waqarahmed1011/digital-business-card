@@ -56,7 +56,7 @@
   // share the card link
   $$('[data-share]').forEach((b) =>
     b.addEventListener('click', async () => {
-      const data = { title: 'Waqar Ahmed, JBW Tech', text: isHealth ? 'Waqar Ahmed, AI automation for clinics' : 'Waqar Ahmed, AI Automation Specialist at JBW Tech', url: CARD_URL };
+      const data = { title: 'Waqar Ahmed, JBW Tech', text: isHealth ? 'Waqar Ahmed, AI automation for clinics' : 'Waqar Ahmed, AI Automation Consultant at JBW Tech', url: CARD_URL };
       if (navigator.share) {
         try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
       }
