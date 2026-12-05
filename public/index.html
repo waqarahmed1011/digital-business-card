@@ -17,7 +17,7 @@
 /*
 VOICE: steady, trustworthy, the operator you hand the keys to
 IDEA: the owner's whole operation as a live workflow: everything comes in, AI handles it, everything gets done
-PICTURE: white banner flow line: web form, new lead and missed call feed two parallel hubs, AI Agents and Automations, which fan out to booked, follow-up, CRM, invoice and review, navy pulses running along it
+PICTURE: white banner flow line: web form, new lead and missed call feed one hub, AI Agents and Automations, which fans out to booked, follow-up, CRM, invoice and review, navy pulses running along it
 COLOUR and TYPE: soft grey paper, deep navy, white, one green for "done". Hanken Grotesk
 LAYOUT: one phone screen. banner, portrait reveal, service ticker, save, exchange, contact rows, dock
 */
@@ -160,30 +160,25 @@ dialog.open .sh{transform:none}
   <header class="banner">
     <div class="logo"><b>JBW</b>Tech</div>
     <svg class="flow" viewBox="0 -40 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="edge" d="M38 32 C 105 32, 105 52, 175 52"/>
-      <path class="edge" d="M38 32 C 105 32, 105 112, 175 112"/>
-      <path class="edge" d="M38 66 C 105 66, 105 52, 175 52"/>
-      <path class="edge" d="M38 66 C 105 66, 105 112, 175 112"/>
-      <path class="edge" d="M38 100 C 105 100, 105 52, 175 52"/>
-      <path class="edge" d="M38 100 C 105 100, 105 112, 175 112"/>
-      <path class="edge" d="M175 52 C 240 52, 240 8, 310 8"/>
-      <path class="edge" d="M175 52 C 240 52, 240 44, 310 44"/>
-      <path class="edge" d="M175 52 C 240 52, 240 80, 310 80"/>
-      <path class="edge" d="M175 112 C 240 112, 240 80, 310 80"/>
-      <path class="edge" d="M175 112 C 240 112, 240 116, 310 116"/>
-      <path class="edge" d="M175 112 C 240 112, 240 152, 310 152"/>
+      <path class="edge" d="M38 32 C 105 32, 105 74, 175 74"/>
+      <path class="edge" d="M38 66 C 105 66, 105 74, 175 74"/>
+      <path class="edge" d="M38 100 C 105 100, 105 74, 175 74"/>
+      <path class="edge" d="M175 74 C 240 74, 240 8, 310 8"/>
+      <path class="edge" d="M175 74 C 240 74, 240 44, 310 44"/>
+      <path class="edge" d="M175 74 C 240 74, 240 80, 310 80"/>
+      <path class="edge" d="M175 74 C 240 74, 240 116, 310 116"/>
+      <path class="edge" d="M175 74 C 240 74, 240 152, 310 152"/>
       <path class="edge" d="M-10 20 C 15 20, 15 32, 38 32"/>
       <path class="edge" d="M-10 54 C 15 54, 15 66, 38 66"/>
       <path class="edge" d="M-10 112 C 15 112, 15 100, 38 100"/>
       <path class="edge" d="M358 8 C 383 8, 388 16, 410 16"/>
       <path class="edge" d="M349 80 C 374 80, 379 88, 410 88"/>
       <path class="edge" d="M358 152 C 383 152, 388 160, 410 160"/>
-      <path class="pulse" pathLength="100" style="animation-delay:0.00s" d="M38 32 C 105 32, 105 52, 175 52 C 240 52, 240 8, 310 8"/>
-      <path class="pulse" pathLength="100" style="animation-delay:0.60s" d="M38 100 C 105 100, 105 112, 175 112 C 240 112, 240 152, 310 152"/>
-      <path class="pulse" pathLength="100" style="animation-delay:1.20s" d="M38 66 C 105 66, 105 52, 175 52 C 240 52, 240 44, 310 44"/>
-      <path class="pulse" pathLength="100" style="animation-delay:1.80s" d="M38 66 C 105 66, 105 112, 175 112 C 240 112, 240 116, 310 116"/>
-      <path class="pulse" pathLength="100" style="animation-delay:2.40s" d="M38 100 C 105 100, 105 52, 175 52 C 240 52, 240 80, 310 80"/>
-      <path class="pulse" pathLength="100" style="animation-delay:3.00s" d="M38 32 C 105 32, 105 112, 175 112 C 240 112, 240 80, 310 80"/>
+      <path class="pulse" pathLength="100" style="animation-delay:0.00s" d="M38 32 C 105 32, 105 74, 175 74 C 240 74, 240 8, 310 8"/>
+      <path class="pulse" pathLength="100" style="animation-delay:0.60s" d="M38 100 C 105 100, 105 74, 175 74 C 240 74, 240 152, 310 152"/>
+      <path class="pulse" pathLength="100" style="animation-delay:1.20s" d="M38 66 C 105 66, 105 74, 175 74 C 240 74, 240 44, 310 44"/>
+      <path class="pulse" pathLength="100" style="animation-delay:1.80s" d="M38 66 C 105 66, 105 74, 175 74 C 240 74, 240 116, 310 116"/>
+      <path class="pulse" pathLength="100" style="animation-delay:2.40s" d="M38 100 C 105 100, 105 74, 175 74 C 240 74, 240 80, 310 80"/>
       <g>
         <circle class="node" cx="38" cy="32" r="8"/><circle class="hot" cx="38" cy="32" r="2.8"/>
         <text class="lbl" x="50" y="51">web form</text>
@@ -191,10 +186,8 @@ dialog.open .sh{transform:none}
         <text class="lbl" x="50" y="85">new lead</text>
         <circle class="node" cx="38" cy="100" r="8"/><circle class="hot" cx="38" cy="100" r="2.8"/>
         <text class="lbl" x="50" y="119">missed call</text>
-        <circle class="node hub" cx="175" cy="52" r="13"/><circle class="hot" cx="175" cy="52" r="4.5"/>
-        <text class="lbl hubl" x="175" y="79" text-anchor="middle">AI Agents</text>
-        <circle class="node hub" cx="175" cy="112" r="13"/><circle class="hot" cx="175" cy="112" r="4.5"/>
-        <text class="lbl hubl" x="175" y="139" text-anchor="middle">Automations</text>
+        <circle class="node hub" cx="175" cy="74" r="13"/><circle class="hot" cx="175" cy="74" r="4.5"/>
+        <text class="lbl hubl" x="175" y="101" text-anchor="middle">AI Agents and Automations</text>
         <circle class="node" cx="310" cy="8" r="7"/><circle class="dot" cx="310" cy="8" r="2"/>
         <text class="lbl" x="322" y="11">booked</text>
         <circle class="node" cx="310" cy="44" r="7"/><circle class="dot" cx="310" cy="44" r="2"/>
@@ -287,8 +280,8 @@ dialog.open .sh{transform:none}
 <script src="assets/card.js"></script>
 <script>
 {
-  const services = ['AI Automation', 'Agentic Implementations', 'Web and App Development'];
-  const one = services.concat(services, services).map(s => `<li>${s}</li>`).join('');
+  const services = ['AI Automation', 'Agentic Implementations', 'AI Receptionist', 'Lead Follow-up', 'Booking and Reminders', 'Web and App Development', 'AI Strategy and Audits'];
+  const one = services.map(s => `<li>${s}</li>`).join('');
   document.getElementById('svc').innerHTML = one + one.replace(/<li>/g, '<li aria-hidden="true">');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   
