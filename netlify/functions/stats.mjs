@@ -15,9 +15,10 @@ export default async (req) => {
   // tally per day and source
   const days = {};
   for (const b of blobs) {
-    const [day, source] = b.key.split("/");
-    days[day] ??= { nfc: 0, qr: 0, direct: 0 };
+    const [day, source, rest] = b.key.split("/");
+    days[day] ??= { nfc: 0, qr: 0, direct: 0, health: 0 };
     if (source in days[day]) days[day][source]++;
+    if (rest && rest.startsWith("health-")) days[day].health++;
   }
 
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
@@ -27,7 +28,7 @@ export default async (req) => {
   const within = (n) => sorted.filter((d) => daysAgo(d) < n).reduce((t, d) => t + sum(days[d]), 0);
 
   const rows = sorted
-    .map((d) => `<tr><td>${esc(d)}</td><td>${days[d].nfc}</td><td>${days[d].qr}</td><td>${days[d].direct}</td><td><b>${sum(days[d])}</b></td></tr>`)
+    .map((d) => `<tr><td>${esc(d)}</td><td>${days[d].nfc}</td><td>${days[d].qr}</td><td>${days[d].direct}</td><td>${days[d].health}</td><td><b>${sum(days[d])}</b></td></tr>`)
     .join("");
 
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,7 +40,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
 th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#5e6673}</style></head><body>
 <h1>Card opens</h1>
 <div class="k"><div><b>${within(1)}</b><span>Today</span></div><div><b>${within(7)}</b><span>Last 7 days</span></div><div><b>${blobs.length}</b><span>All time</span></div></div>
-<table><thead><tr><th>Day</th><th>NFC tap</th><th>QR scan</th><th>Link</th><th>Total</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No opens yet</td></tr>'}</tbody></table>
+<table><thead><tr><th>Day</th><th>NFC tap</th><th>QR scan</th><th>Link</th><th>Health page</th><th>Total</th></tr></thead><tbody>${rows || '<tr><td colspan="6">No opens yet</td></tr>'}</tbody></table>
 </body></html>`;
 
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });

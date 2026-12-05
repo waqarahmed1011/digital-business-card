@@ -1,7 +1,9 @@
 // shared behaviour for all three card designs
 // copy buttons, share, bottom sheets, lead form, toast
 {
-  const CARD_URL = 'https://card.jbwtech.co';
+  // which card this is: the main one or the /health conference version
+  const isHealth = location.pathname.startsWith('/health');
+  const CARD_URL = 'https://card.jbwtech.co' + (isHealth ? '/health' : '');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -53,7 +55,7 @@
   // share the card link
   $$('[data-share]').forEach((b) =>
     b.addEventListener('click', async () => {
-      const data = { title: 'Waqar Ahmed, JBW Tech', text: 'Waqar Ahmed, AI Automation Consultant at JBW Tech', url: CARD_URL };
+      const data = { title: 'Waqar Ahmed, JBW Tech', text: isHealth ? 'Waqar Ahmed, AI automation for clinics' : 'Waqar Ahmed, AI Automation Consultant at JBW Tech', url: CARD_URL };
       if (navigator.share) {
         try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
       }
@@ -125,7 +127,7 @@
   const params = new URLSearchParams(location.search);
   const src = ['nfc', 'qr'].includes(params.get('t')) ? params.get('t') : 'direct';
   if (location.protocol === 'https:') {
-    fetch('/api/hit?src=' + src, { method: 'POST', keepalive: true }).catch(() => {});
+    fetch('/api/hit?src=' + src + '&page=' + (isHealth ? 'health' : 'main'), { method: 'POST', keepalive: true }).catch(() => {});
   }
   if (params.has('t')) history.replaceState(null, '', location.pathname);
 

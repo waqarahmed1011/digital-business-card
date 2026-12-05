@@ -17,3 +17,7 @@ Netlify Forms (form name `exchange`). Submissions live under Forms in the Netlif
 
 ## Booking link
 When you have a Calendly or Cal.com link, set the `href` on `#book` and remove its `hidden` attribute.
+
+## Healthcare version (/health)
+`public/health/index.html` is the conference version: healthcare banner, clinic services, "BAA available" line, its own vCard (`waqar-ahmed-health.vcf`), QR (`qr-health.svg`, opens `/health?t=qr`) and its own form (`exchange-health`) so those leads stay separate.
+- NFC tag for an event: `https://card.jbwtech.co/health?t=nfc`
