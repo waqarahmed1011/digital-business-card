@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Waqar Ahmed | JBW Tech</title>
 <meta name="description" content="Waqar Ahmed, AI Automation Consultant at JBW Tech. Save my contact in one tap.">
-<meta name="theme-color" content="#14284b">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Waqar Ahmed | JBW Tech">
 <meta property="og:description" content="AI Automation Consultant. Save my contact in one tap.">
 <meta property="og:image" content="https://card.jbwtech.co/assets/vcard.jpg">
@@ -17,11 +17,11 @@
 /*
 VOICE: steady, trustworthy, the operator you hand the keys to
 IDEA: the owner's whole operation as a live workflow: everything comes in, AI handles it, everything gets done
-PICTURE: navy banner where leads from the website, calls and texts flow into an AI hub that fires out to booked calls, CRM, invoices and reviews
+PICTURE: white banner with the original flow line: new lead > AI > booked > CRM, cobalt pulses running along it
 COLOUR and TYPE: soft grey paper, deep navy, white, one green for "done". Hanken Grotesk
 LAYOUT: one phone screen. banner, portrait reveal, service ticker, save, exchange, contact rows, dock
 */
-:root{--bg:#eff1f4;--card:#fafbfc;--ink:#121826;--mute:#5e6673;--line:#dde1e7;--acc:#1b3566;--acc2:#e2e7f0;--glow:rgba(90,130,220,.7);--btn:#14284b;--btnshadow:rgba(20,40,75,.8);--bannerbg:#14284b;--logoink:#fff;--logobg:#fff;--logobink:#14284b;--phbg:linear-gradient(160deg,#e4e8ef,#cdd4df);--font:"Hanken Grotesk";--r:16px;--gap:clamp(10px,2.2dvh,20px);color-scheme:light}
+:root{--bg:#eff1f4;--card:#fafbfc;--ink:#121826;--mute:#5e6673;--line:#dde1e7;--acc:#1b3566;--acc2:#e2e7f0;--glow:rgba(90,130,220,.7);--btn:#14284b;--btnshadow:rgba(20,40,75,.8);--bannerbg:#14284b;--logoink:#121826;--logobg:#14284b;--logobink:#fff;--phbg:linear-gradient(160deg,#e4e8ef,#cdd4df);--font:"Hanken Grotesk";--r:16px;--gap:clamp(10px,2.2dvh,20px);color-scheme:light}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -118,40 +118,15 @@ dialog.open .sh{transform:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 
-.banner{background:var(--bannerbg)}
-.glow{position:absolute;inset:0;background:
-  radial-gradient(60% 90% at 45% 50%,rgba(70,120,255,.28),transparent 65%),
-  radial-gradient(90% 120% at 100% 0%,rgba(120,150,210,.22),transparent 60%),
-  radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/18px 18px}
-.flow{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 34px);bottom:6px;width:100%;height:calc(100% - 40px - env(safe-area-inset-top))}
-.flow .edge{fill:none;stroke:rgba(190,208,245,.22);stroke-width:1.3}
-.flow .ant{fill:none;stroke:rgba(190,208,245,.35);stroke-width:1.3;stroke-dasharray:2 7;animation:march 1.6s linear infinite}
-@keyframes march{to{stroke-dashoffset:-18}}
-.flow .pulse{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:16 200;stroke-dashoffset:16;animation:travel 6.4s cubic-bezier(.5,0,.4,1) infinite;animation-delay:var(--t)}
-.flow .pulse.in{stroke:#9db6ff}
-.flow .pulse.out{stroke:#4ade80;filter:drop-shadow(0 0 4px rgba(74,222,128,.7))}
-@keyframes travel{0%{stroke-dashoffset:16}15%{stroke-dashoffset:-100}100%{stroke-dashoffset:-100}}
-.flow .chip{fill:rgba(255,255,255,.07);stroke:rgba(190,208,245,.25);stroke-width:1}
-.flow text{font:600 10.5px var(--font),sans-serif;fill:#e4ebf8}
-.flow .ndot{fill:#14284b;stroke:#9db6ff;stroke-width:1.6}
-.flow .src .ndot{animation:fire 6.4s infinite;animation-delay:var(--t)}
-@keyframes fire{0%{fill:#9db6ff}10%,100%{fill:#14284b}}
-.flow .dst .ndot{animation:lit 6.4s infinite;animation-delay:var(--t)}
-.flow .dst .chip{animation:litchip 6.4s infinite;animation-delay:var(--t)}
-@keyframes lit{0%,62%{fill:#4ade80;stroke:#4ade80}70%,100%{fill:#14284b;stroke:#9db6ff}}
-@keyframes litchip{0%,62%{fill:rgba(74,222,128,.14);stroke:rgba(74,222,128,.55)}70%,100%{fill:rgba(255,255,255,.07);stroke:rgba(190,208,245,.25)}}
-.flow .tick{fill:none;stroke:#4ade80;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:tick 6.4s infinite;animation-delay:var(--t)}
-@keyframes tick{0%{stroke-dashoffset:1}5%,62%{stroke-dashoffset:0}70%,100%{stroke-dashoffset:1}}
-.flow .hub .orbit{fill:none;stroke:rgba(157,182,255,.45);stroke-width:1;stroke-dasharray:3 5;transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.flow .hub .burst{fill:none;stroke:#9db6ff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:burst 6.4s ease-out infinite;animation-delay:1.25s}
-@keyframes burst{0%{opacity:.8;transform:scale(1)}14%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
-.flow .spark{fill:#fff;transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
-@keyframes twinkle{50%{transform:scale(.78) rotate(45deg)}}
-.flow .hublbl{font-size:10px;font-weight:600;fill:#9db6ff}
-@media (prefers-reduced-motion:reduce){
-  .flow .dst .ndot{fill:#4ade80;stroke:#4ade80}.flow .dst .chip{fill:rgba(74,222,128,.14)}.flow .tick{stroke-dashoffset:0}
-}
+.banner{background:#fff;border-bottom:1px solid var(--line)}
+.banner svg.flow{position:absolute;inset:0;width:100%;height:100%}
+.flow .edge{stroke:#d9d7cf;stroke-width:1.2;fill:none}
+.flow .pulse{stroke:#2448ff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:14 400;stroke-dashoffset:414;animation:run 3.6s cubic-bezier(.6,0,.3,1) infinite}
+.flow .pulse.p2{animation-delay:1.2s}.flow .pulse.p3{animation-delay:2.4s}
+.flow .node{fill:#fff;stroke:#cfccc3;stroke-width:1.2}
+.flow .lbl{font:500 9px var(--font),sans-serif;fill:#8a8b90;letter-spacing:.02em}
+.flow .hot{fill:#2448ff}
+@keyframes run{to{stroke-dashoffset:0}}
 
 
 @media (prefers-reduced-motion:reduce){
@@ -182,23 +157,22 @@ dialog.open .sh{transform:none}
 <main class="page">
   <header class="banner">
     <div class="logo"><b>JBW</b>Tech</div>
-    <div class="glow" aria-hidden="true"></div>
-    <svg class="flow" viewBox="22 14 376 152" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Leads from your website, calls and texts flow through AI into booked calls, CRM updates, invoices and review requests">
-      <defs>
-        <radialGradient id="hubg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#5b86ff"/><stop offset="1" stop-color="#2448d8"/></radialGradient>
-        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-      </defs>
-      <path class="edge" d="M47 48 C94 48 94 88 142 88"/><path class="edge" d="M47 86 C94 86 94 88 142 88"/><path class="edge" d="M47 124 C94 124 94 88 142 88"/><path class="edge" d="M194 88 C230 88 230 30 265 30"/><path class="edge" d="M194 88 C230 88 230 70 265 70"/><path class="edge" d="M194 88 C230 88 230 110 265 110"/><path class="edge" d="M194 88 C230 88 230 150 265 150"/>
-      <g class="ants"><path class="ant" d="M47 48 C94 48 94 88 142 88"/><path class="ant" d="M47 86 C94 86 94 88 142 88"/><path class="ant" d="M47 124 C94 124 94 88 142 88"/><path class="ant" d="M194 88 C230 88 230 30 265 30"/><path class="ant" d="M194 88 C230 88 230 70 265 70"/><path class="ant" d="M194 88 C230 88 230 110 265 110"/><path class="ant" d="M194 88 C230 88 230 150 265 150"/></g>
-      <path class="pulse in" pathLength="100" style="--t:0.20s" d="M47 48 C94 48 94 88 142 88"/><path class="pulse in" pathLength="100" style="--t:0.35s" d="M47 86 C94 86 94 88 142 88"/><path class="pulse in" pathLength="100" style="--t:0.50s" d="M47 124 C94 124 94 88 142 88"/><path class="pulse out" pathLength="100" style="--t:1.55s" d="M194 88 C230 88 230 30 265 30"/><path class="pulse out" pathLength="100" style="--t:1.87s" d="M194 88 C230 88 230 70 265 70"/><path class="pulse out" pathLength="100" style="--t:2.19s" d="M194 88 C230 88 230 110 265 110"/><path class="pulse out" pathLength="100" style="--t:2.51s" d="M194 88 C230 88 230 150 265 150"/>
-      <g class="src" style="--t:0.20s"><circle class="ndot" cx="40" cy="48" r="6"/><rect class="chip" x="52" y="37" width="91" height="22" rx="11"/><text x="61" y="52">Website form</text></g><g class="src" style="--t:0.35s"><circle class="ndot" cx="40" cy="86" r="6"/><rect class="chip" x="52" y="75" width="85" height="22" rx="11"/><text x="61" y="90">Missed call</text></g><g class="src" style="--t:0.50s"><circle class="ndot" cx="40" cy="124" r="6"/><rect class="chip" x="52" y="113" width="91" height="22" rx="11"/><text x="61" y="128">Text message</text></g><g class="dst" style="--t:2.50s"><circle class="ndot" cx="272" cy="30" r="6"/><rect class="chip" x="284" y="19" width="97" height="22" rx="11"/><text x="293" y="34">Call booked</text><path class="tick" pathLength="1" d="M368 30 l3 3 l5 -6"/></g><g class="dst" style="--t:2.82s"><circle class="ndot" cx="272" cy="70" r="6"/><rect class="chip" x="284" y="59" width="97" height="22" rx="11"/><text x="293" y="74">CRM updated</text><path class="tick" pathLength="1" d="M368 70 l3 3 l5 -6"/></g><g class="dst" style="--t:3.14s"><circle class="ndot" cx="272" cy="110" r="6"/><rect class="chip" x="284" y="99" width="103" height="22" rx="11"/><text x="293" y="114">Invoice sent</text><path class="tick" pathLength="1" d="M374 110 l3 3 l5 -6"/></g><g class="dst" style="--t:3.46s"><circle class="ndot" cx="272" cy="150" r="6"/><rect class="chip" x="284" y="139" width="103" height="22" rx="11"/><text x="293" y="154">Review asked</text><path class="tick" pathLength="1" d="M374 150 l3 3 l5 -6"/></g>
-      <g class="hub">
-        <circle class="burst" cx="168" cy="88" r="26"/>
-        <circle class="orbit" cx="168" cy="88" r="34"/>
-        <circle cx="168" cy="88" r="26" fill="url(#hubg)" filter="url(#soft)" opacity=".7"/>
-        <circle cx="168" cy="88" r="24" fill="url(#hubg)" stroke="#9db6ff" stroke-width="1"/>
-        <path class="spark" d="M168 77 l2.6 7.4 7.4 2.6 -7.4 2.6 -2.6 7.4 -2.6 -7.4 -7.4 -2.6 7.4 -2.6z"/>
-        <text x="168" y="132" text-anchor="middle" class="hublbl">AI handles it</text>
+    <svg class="flow" viewBox="0 -40 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="edge" d="M40 112 C 110 112, 110 62, 180 62 S 260 112, 330 112"/>
+      <path class="edge" d="M180 62 C 230 62, 240 30, 300 30 S 360 46, 400 46"/>
+      <path class="edge" d="M-10 80 C 20 80, 20 112, 40 112"/>
+      <path class="pulse" d="M40 112 C 110 112, 110 62, 180 62 S 260 112, 330 112"/>
+      <path class="pulse p2" d="M180 62 C 230 62, 240 30, 300 30 S 360 46, 400 46"/>
+      <path class="pulse p3" d="M-10 80 C 20 80, 20 112, 40 112 C 110 112, 110 62, 180 62"/>
+      <g>
+        <circle class="node" cx="40" cy="112" r="9"/><circle class="hot" cx="40" cy="112" r="3"/>
+        <text class="lbl" x="52" y="132">new lead</text>
+        <circle class="node" cx="180" cy="62" r="11"/><circle class="hot" cx="180" cy="62" r="4"/>
+        <text class="lbl" x="164" y="88">AI</text>
+        <circle class="node" cx="300" cy="30" r="8"/>
+        <text class="lbl" x="262" y="20">booked</text>
+        <circle class="node" cx="330" cy="112" r="9"/>
+        <text class="lbl" x="344" y="116">CRM</text>
       </g>
     </svg>
   </header>
